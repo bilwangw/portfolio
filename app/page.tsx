@@ -90,31 +90,42 @@ const publications = [
   },
 ];
 
-const csProjects = [
+type Project = {
+  title: string;
+  description: string;
+  stack: string[];
+  image: string | undefined;
+  link?: string;
+};
+
+const csProjects: Project[] = [
   {
     title: "Car Sharing Website",
     description:
       "Developed a ride-sharing platform with user accounts, trip creation, route planning, and embedded Google Maps support, with data persisted in MySQL",
     stack: ["JavaScript", "PHP", "MySQL", "AJAX", "JSON"],
-    image: undefined as string | undefined,
+    image: undefined,
+    link: "https://github.com/bilwangw/car-share-website",
   },
   {
     title: "AI Resume Checker",
     description:
       "Built an AI-driven resume analysis tool that extracts keywords, compares them against job descriptions, and suggests improvements with NLP and visualization workflows",
     stack: ["Python", "spaCy", "KeyBERT", "Pandas", "Seaborn"],
-    image: undefined as string | undefined,
+    image: undefined,
+    link: "https://github.com/bilwangw/ai-resume-checker",
   },
   {
     title: "This website!",
     description:
       "Leveraging an agentic workflow to generate a personal portfolio website, leaving me with creative control",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "React", "Node.js"],
-    image: undefined as string | undefined,
+    image: undefined,
+    link: "https://github.com/bilwangw/portfolio",
   },
 ];
 
-const mechProjects = [
+const mechProjects: Project[] = [
   {
     title: "Stirling Engine",
     description:
@@ -127,7 +138,7 @@ const mechProjects = [
     description:
       "Designed a robot to play autonomously play hocking, utilizing a sensor suite and PID control",
     stack: ["Arduino", "Sensor fusion", "PID control", "C++"],
-    image: undefined as string | undefined,
+    image: undefined,
   },
 ];
 
@@ -241,38 +252,41 @@ export default function Home() {
                 Computer Science, Mechanical Engineering, Robotics @ Johns Hopkins
               </span>
               <p className="max-w-xl text-lg leading-8 text-zinc-600">
-                I do things <br />Software + Hardware = Robotics
+                I do things
               </p>
             </div>
             <div
               id={contactBubbleId}
               className={`flex flex-wrap items-center gap-3 rounded-full border px-3 py-2 text-sm text-zinc-700 shadow-sm transition-all duration-300 ${isContactHighlighted ? "border-amber-300 bg-amber-100 ring-2 ring-amber-200" : "border-zinc-200 bg-zinc-50"}`}
             >
-              <span className="font-medium text-zinc-600">Get in touch:</span>
               <div className="flex items-center gap-2">
                 <a
                   href="https://www.linkedin.com/in/bill-wang-6681ba231/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 bg-white transition hover:border-zinc-400 hover:bg-zinc-100"
+                  className="flex h-9 w-21 items-center justify-center rounded-full border border-zinc-300 bg-white transition hover:border-zinc-400 hover:bg-zinc-100"
                   aria-label="Visit LinkedIn"
                 >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
-                    <path d="M6.94 8.5A1.56 1.56 0 1 0 6.94 5.38a1.56 1.56 0 0 0 0 3.12ZM5.5 9.75h2.88V18H5.5zM10.3 9.75h2.76v1.12h.04c.38-.72 1.32-1.48 2.72-1.48 2.91 0 3.45 1.92 3.45 4.4V18H16.3v-7.5h-2.76v1.02h-.04c-.4-.76-1.33-1.56-2.74-1.56-2.63 0-3.46 1.73-3.46 4.09z" />
-                  </svg>
+                  <p>LinkedIn</p>
                 </a>
                 <a
                   href="mailto:billandoel123@gmail.com"
                   onClick={() => {
                     highlightContactBubble();
                   }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 bg-white transition hover:border-zinc-400 hover:bg-zinc-100"
+                  className="flex h-9 w-14 items-center justify-center rounded-full border border-zinc-300 bg-white transition hover:border-zinc-400 hover:bg-zinc-100"
                   aria-label="Send email"
                 >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
-                    <path d="M4 6h16v12H4z" />
-                    <path d="m4 7 8 6 8-6" />
-                  </svg>
+                  <p>Email</p>
+                </a>
+                <a
+                  href="https://github.com/bilwangw/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-9 w-17 items-center justify-center rounded-full border border-zinc-300 bg-white transition hover:border-zinc-400 hover:bg-zinc-100"
+                  aria-label="Visit LinkedIn"
+                >
+                  <p>Github</p>
                 </a>
               </div>
             </div>
@@ -411,14 +425,6 @@ export default function Home() {
                 Hardware
               </button>
             </div>
-            <a
-              href="https://jhu.digication.com/bill-wang/projects"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 transition hover:border-zinc-400 hover:bg-zinc-50"
-            >
-              View more projects →
-            </a>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
             {projects.map((project) => (
@@ -435,8 +441,20 @@ export default function Home() {
                   </div>
                 ) : null}
                 <div className="p-6">
-                  <h3 className="text-xl font-semibold text-zinc-950">{project.title}</h3>
-                  <p className="mt-4 text-sm leading-7 text-zinc-600">{project.description}</p>
+                  <div className="mb-4 flex items-center justify-between gap-4">
+                    <h3 className="text-xl font-semibold text-zinc-950">{project.title}</h3>
+                    {project.link ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-400 hover:bg-zinc-50"
+                      >
+                        GitHub
+                      </a>
+                    ) : null}
+                  </div>
+                  <p className="text-sm leading-7 text-zinc-600">{project.description}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {project.stack.map((item) => (
                       <span key={item} className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-sm text-zinc-700">
