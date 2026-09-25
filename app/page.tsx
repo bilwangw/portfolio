@@ -335,6 +335,70 @@ export default function Home() {
           </div>
         </section>
 
+                <section id="projects" className="space-y-6 rounded-xl border border-zinc-200 bg-white/80 p-8 shadow-sm md:p-10">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-amber-700">Projects</p>
+            </div>
+            <div className="flex items-center gap-2 rounded-full border border-zinc-300 bg-zinc-50 p-1">
+              <button
+                type="button"
+                onClick={() => setActiveProjectType("CS")}
+                className={`rounded-full px-3 py-1.5 text-sm font-semibold transition ${activeProjectType === "CS" ? "bg-amber-500 text-white" : "text-zinc-700 hover:bg-white"}`}
+              >
+                Software
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveProjectType("MechE")}
+                className={`rounded-full px-3 py-1.5 text-sm font-semibold transition ${activeProjectType === "MechE" ? "bg-amber-500 text-white" : "text-zinc-700 hover:bg-white"}`}
+              >
+                Hardware
+              </button>
+            </div>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            {projects.map((project) => (
+              <article key={project.title} className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50">
+                {project.image ? (
+                  <div className="relative h-80 w-full">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                  </div>
+                ) : null}
+                <div className="p-6">
+                  <div className="mb-4 flex items-center justify-between gap-4">
+                    <h3 className="text-xl font-semibold text-zinc-950">{project.title}</h3>
+                    {project.link ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-400 hover:bg-zinc-50"
+                      >
+                        GitHub
+                      </a>
+                    ) : null}
+                  </div>
+                  <p className="text-sm leading-7 text-zinc-600">{project.description}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.stack.map((item) => (
+                      <span key={item} className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-sm text-zinc-700">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="experience" className="rounded-xl border border-zinc-200 bg-white/80 p-8 shadow-sm md:p-10">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.35em] text-amber-700">Experience</p>
@@ -400,70 +464,6 @@ export default function Home() {
                   Read paper →
                 </span>
               </a>
-            ))}
-          </div>
-        </section>
-
-        <section id="projects" className="space-y-6 rounded-xl border border-zinc-200 bg-white/80 p-8 shadow-sm md:p-10">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-amber-700">Projects</p>
-            </div>
-            <div className="flex items-center gap-2 rounded-full border border-zinc-300 bg-zinc-50 p-1">
-              <button
-                type="button"
-                onClick={() => setActiveProjectType("CS")}
-                className={`rounded-full px-3 py-1.5 text-sm font-semibold transition ${activeProjectType === "CS" ? "bg-amber-500 text-white" : "text-zinc-700 hover:bg-white"}`}
-              >
-                Software
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveProjectType("MechE")}
-                className={`rounded-full px-3 py-1.5 text-sm font-semibold transition ${activeProjectType === "MechE" ? "bg-amber-500 text-white" : "text-zinc-700 hover:bg-white"}`}
-              >
-                Hardware
-              </button>
-            </div>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <article key={project.title} className="overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50">
-                {project.image ? (
-                  <div className="relative h-80 w-full">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      unoptimized
-                      className="object-cover"
-                    />
-                  </div>
-                ) : null}
-                <div className="p-6">
-                  <div className="mb-4 flex items-center justify-between gap-4">
-                    <h3 className="text-xl font-semibold text-zinc-950">{project.title}</h3>
-                    {project.link ? (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-400 hover:bg-zinc-50"
-                      >
-                        GitHub
-                      </a>
-                    ) : null}
-                  </div>
-                  <p className="text-sm leading-7 text-zinc-600">{project.description}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.stack.map((item) => (
-                      <span key={item} className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-sm text-zinc-700">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
             ))}
           </div>
         </section>
