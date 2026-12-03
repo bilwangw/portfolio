@@ -7,11 +7,22 @@ const contactBubbleId = "contact-bubble";
 
 const experiences = [
   {
+    role: "SDE I Intern — AWS Training & Certification Team",
+    company: "Amazon Web Services (AWS)",
+    date: "Sep 2026 – Nov 2026",
+    bullets: [
+      "Developed and deployed an LLM stack to analyze and predict AWS Skill Builder traffic, pre-provisioning labs and eliminating cold-start delays for thousands of launches per week with guardrails against hallucinations.",
+      "Conducted code reviews and resolved L4 support tickets, triaging production issues and reducing on-call load for the team.",
+      "Built scalable software in TypeScript and Go with DynamoDB, Lambda, CloudWatch, and Bedrock, using Kiro and Claude Code agentic workflows to accelerate development and review.",
+    ],
+  },
+  {
     role: "EDG Software Engineering Intern — Modeling Framework Team",
     company: "MathWorks",
     date: "May 2026 – Aug 2026",
     bullets: [
-      "Building a lightweight C++ runtime infrastructure for embedded Simulink Real-Time applications that replaces native reflection with custom code generation, improving efficiency and reducing memory overhead.",
+      "Built and shipped an embedded modeling framework for Simulink Real-Time applications, simplifying development of future products while eliminating dependencies and reducing memory overhead.",
+      "Developed template-driven code generation to convert model definitions into production-ready C++ with binary serialization and parsing, custom memory management, and class association logic.",
     ],
   },
   {
@@ -20,17 +31,16 @@ const experiences = [
     date: "Dec 2025 – Jan 2026",
     bullets: [
       "Integrated the HIL-SERL reinforcement learning algorithm onto an X-ARM manipulator using Python and Gymnasium to perform manufacturing tasks with a 90% success rate.",
-      "Built debugging and teleoperation tools including realtime camera streaming, Spacemouse control, and Gymnasium environment tests.",
-      "Improved portability through Docker-based containerization and maintained detailed documentation.",
+      "Created debugging utilities including real-time camera streaming, SpaceMouse teleoperation, and Gymnasium environment tests.",
+      "Streamlined code portability with Docker containerization and maintained comprehensive documentation.",
     ],
   },
   {
-    role: "Undergraduate Researcher under Dr. Ishaan Barman",
+    role: "Undergraduate Researcher",
     company: "Johns Hopkins University — The Barman Laboratory",
-    date: "Jun 2025 – Present",
+    date: "Jun 2025 – May 2026",
     bullets: [
-      "Implemented autonomous UAV swarm missions and simulations with Python, C++, ArduPilot, and Webots for multi-drone coordination, computer vision, and reinforcement learning landing strategies.",
-      "Designed and prototyped drone hardware components in Fusion 360 and Blender, then used 3D printing and custom PCBs to enable specialized functionality.",
+      "Implemented AI-powered autonomous UAV swarm missions and simulations using Python, C++, ArduPilot, and Webots to test multi-drone coordination, computer vision, and reinforcement learning for precision landing with OpenCV and Isaac Sim.",
     ],
   },
   {
@@ -40,41 +50,6 @@ const experiences = [
     bullets: [
       "Built an automated content pipeline with TypeScript, Node.js, Canva API, and OpenAI API to turn raw data into promotional assets, reducing manual processing time by 60%.",
       "Improved scalability and reliability across Express.js, AWS, and PostgreSQL infrastructure.",
-    ],
-  },
-  {
-    role: "Undergraduate Researcher under Dr. Chen Li",
-    company: "Johns Hopkins University - Terradynamics Lab",
-    date: "Jan 2024 – Jan 2025",
-    bullets: [
-      "Designed and performed data collection experiments and analysis for biomimetic robots",
-      "Created a multicam high speed video setup to record animal movement from multiple directions to 3D track using MATLAB DLTdv8",
-      "Developed batch video processes using MATLAB, Virtualdub, AviSynth and batch scripting"
-    ],
-  },  
-  {
-    role: "Software Engineer Intern",
-    company: "Eth Tech",
-    date: "Jun 2024 – Dec 2024",
-    bullets: [
-      "Developed scalable Python backend services for an online fishing game using Django and REST APIs, increasing user session length by 43%.",
-      "Managed game data with MyBatis and MySQL while deploying AI-driven microservices with Docker, Kubernetes, Spring Security, and AWS EC2.",
-    ],
-  },
-  {
-    role: "Undergraduate Researcher under Dr. Xiaorong Cai",
-    company: "Shanghai Jiaotong University - Institute of Medical Robotics",
-    date: "Jun 2024 - Aug 2024",
-    bullets: [
-      "Prototyped a shape memory alloy glove using CAD for stroke patient rehabilitation and flexible MRI RF receive coils using a network analyzer"
-    ],
-  },
-  {
-    role: "Undergraduate Researcher under Dr. Ruwen Qin",
-    company: "Stony Brook University - Human-AI Collaboration (HAIC) Laboratory",
-    date: "May 2020 - Jun 2023",
-    bullets: [
-      "Built 3D models in Blender 3D, programmed Unity simulations in C#, produced audio"
     ],
   },
 ];
@@ -404,16 +379,13 @@ export default function Home() {
             <p className="text-sm font-semibold uppercase tracking-[0.35em] text-amber-700">Experience</p>
           </div>
           <div className="mt-8 space-y-6 border-l border-zinc-200 pl-6 md:pl-8">
-            {visibleExperiences.map((experience, index) => (
+            {visibleExperiences.map((experience) => (
               <article key={experience.role} className="relative">
                 <span className="absolute left-[-0.6rem] top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full border-2 border-amber-500 bg-white md:left-[-2.45rem]" />
                 <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-6">
                   <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-amber-700">
-                        {index === 0 ? "Current" : ""}
-                      </p>
-                      <h3 className="mt-2 text-lg font-semibold text-zinc-950">{experience.role}</h3>
+                      <h3 className="text-lg font-semibold text-zinc-950">{experience.role}</h3>
                       <p className="mt-1 text-sm font-medium text-zinc-700">{experience.company}</p>
                     </div>
                     <p className="text-sm font-medium text-zinc-500">{experience.date}</p>
